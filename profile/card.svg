@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="500" viewBox="0 0 840 500" role="img" aria-labelledby="t">
+  <title id="t">Reymund Angelo M. Abelgas, Full-Stack Developer</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#161616"/>
+      <stop offset="1" stop-color="#050505"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="1" cy="0" r="0.6">
+      <stop offset="0" stop-color="#F97316" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#F97316" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; }
+    .label { font-size: 11px; fill: #737373; letter-spacing: 2px; }
+    .value { font-size: 15px; fill: #E5E5E5; }
+  </style>
+
+  <rect x="0.5" y="0.5" width="839" height="499" rx="24" fill="url(#bg)" stroke="#262626"/>
+  <rect x="0.5" y="0.5" width="839" height="499" rx="24" fill="url(#glow)"/>
+
+  <text x="56" y="68" class="mono" font-size="14" font-weight="700" fill="#F97316" letter-spacing="4">KYOSUE</text>
+  <text x="784" y="68" class="mono" font-size="13" fill="#737373" text-anchor="end">github.com/Kyosue</text>
+
+  <text x="56" y="150" font-size="40" font-weight="700" fill="#FAFAFA">Reymund Angelo M. Abelgas</text>
+  <text x="56" y="186" font-size="20" font-weight="600" fill="#F97316">Full-Stack Developer</text>
+  <text x="56" y="226" font-size="16" fill="#A3A3A3">I ship cross-platform web and mobile products for schools, disaster response,</text>
+  <text x="56" y="250" font-size="16" fill="#A3A3A3">and local services, from system design through deployments that stay online.</text>
+
+  <line x1="56" y1="286" x2="784" y2="286" stroke="#262626"/>
+
+  <text x="56" y="326" class="mono label">LOCATION</text>
+  <text x="56" y="347" class="value">Mati City, Davao Oriental, PH</text>
+  <text x="56" y="378" class="mono label">EDUCATION</text>
+  <text x="56" y="399" class="value">BSIT, Mobile Systems Dev · DOrSU</text>
+  <text x="56" y="430" class="mono label">AVAILABILITY</text>
+  <circle cx="61" cy="446" r="5" fill="#F97316"/>
+  <text x="74" y="451" class="value">Freelance &amp; full-stack roles</text>
+
+  <text x="460" y="326" class="mono label">WEB</text>
+  <text x="460" y="347" class="value">reymund.vercel.app</text>
+  <text x="460" y="378" class="mono label">EMAIL</text>
+  <text x="460" y="399" class="value">reymund216@gmail.com</text>
+  <text x="460" y="430" class="mono label">LINKEDIN</text>
+  <text x="460" y="451" class="value">in/reymund-abelgas-590855352</text>
+</svg>
