@@ -42,9 +42,10 @@ const stat = (x, value, label) =>
 const legend = Object.values(COLORS).map((c, i) => `<rect x="${680 + i * STEP}" y="268" width="${SIZE}" height="${SIZE}" rx="2" fill="${c}"/>`).join("");
 
 writeFileSync(out, `<svg xmlns="http://www.w3.org/2000/svg" width="840" height="310" viewBox="0 0 840 310" role="img" aria-label="${totalContributions} contributions in the last year">
-<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#161616"/><stop offset="1" stop-color="#050505"/></linearGradient></defs>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#161616"/><stop offset="1" stop-color="#050505"/></linearGradient><filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComposite operator="in" in2="SourceGraphic"/></filter></defs>
 <style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}.mono,.l,.m{font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace}.l{font-size:11px;fill:#737373;letter-spacing:2px}.m{font-size:11px;fill:#737373}.n{font-size:26px;font-weight:700;fill:#FAFAFA}</style>
 <rect x="0.5" y="0.5" width="839" height="309" rx="24" fill="url(#bg)" stroke="#262626"/>
+<rect x="0.5" y="0.5" width="839" height="309" rx="24" filter="url(#grain)" opacity="0.09"/>
 <text x="56" y="68" class="mono" font-size="14" font-weight="700" fill="#F97316" letter-spacing="4">CONTRIBUTIONS</text>
 <text x="56" y="92" font-size="14" fill="#A3A3A3">Last 12 months, public and private</text>
 ${stat(505, totalContributions, "TOTAL")}${stat(655, current, "CURRENT STREAK")}${stat(784, best, "BEST STREAK")}
