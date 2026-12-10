@@ -1,6 +1,6 @@
 <div align="center">
 
-<a href="https://reymund.vercel.app"><img src="./profile/card.svg" width="840" alt="Reymund Angelo M. Abelgas, Full-Stack Developer. I ship cross-platform web and mobile products for schools, disaster response, and local services. Mati City, Davao Oriental, PH. BSIT, Mobile Systems Development, Davao Oriental State University. Open to freelance work and full-stack roles. reymund.vercel.app, reymund216@gmail.com" /></a>
+<a href="https://reymund.vercel.app"><img src="./profile/card.svg?v=2" width="840" alt="Reymund Angelo M. Abelgas, Full-Stack Developer. I ship cross-platform web and mobile products for schools, disaster response, and local services. Mati City, Davao Oriental, PH. BSIT, Mobile Systems Development, Davao Oriental State University. Open to freelance work and full-stack roles. reymund.vercel.app, reymund216@gmail.com" /></a>
 
 [![Portfolio](https://img.shields.io/badge/Portfolio-0A0A0A?style=for-the-badge&logo=vercel&logoColor=F97316)](https://reymund.vercel.app)
 [![Email](https://img.shields.io/badge/Email-0A0A0A?style=for-the-badge&logo=gmail&logoColor=F97316)](mailto:reymund216@gmail.com)
