@@ -4,7 +4,7 @@
 
 [![Portfolio](https://img.shields.io/badge/Portfolio-0A0A0A?style=for-the-badge&logo=vercel&logoColor=F97316)](https://reymund.vercel.app)
 [![Email](https://img.shields.io/badge/Email-0A0A0A?style=for-the-badge&logo=gmail&logoColor=F97316)](mailto:reymund216@gmail.com)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A0A0A?style=for-the-badge&logo=linkedin&logoColor=F97316)](https://www.linkedin.com/in/reymund-abelgas-590855352)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A0A0A?style=for-the-badge&logo=linkedin&logoColor=F97316)](https://www.linkedin.com/in/reymund-dev)
 
 <img src="./profile/contributions.svg" width="840" alt="GitHub contribution graph for the last 12 months" />
 
