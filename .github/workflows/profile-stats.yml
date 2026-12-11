@@ -2,7 +2,7 @@ name: Update profile stats
 
 on:
   schedule:
-    # Hourly so today's contributions reach the graph soon after they hit the graph.
+    # GitHub throttles this to a few runs a day; it only needs to keep a watcher queued.
     # Off the :00 mark because GitHub delays/drops top-of-hour schedules under load.
     - cron: "17 * * * *"
   push:
@@ -18,7 +18,8 @@ on:
 
 concurrency:
   group: profile-stats
-  cancel-in-progress: false
+  # Scheduled runs queue behind the watcher so coverage is continuous; pushes and manual runs take over at once.
+  cancel-in-progress: ${{ github.event_name != 'schedule' }}
 
 jobs:
   update-stats:
@@ -32,24 +33,30 @@ jobs:
         with:
           fetch-depth: 0
 
+      # Watch for ~5h45m (jobs cap at 6h), regenerating every 5 min and committing only on change.
       # Your own PAT (repo + read:user) so private-repo contributions are counted.
-      - name: Generate contribution graph
+      - name: Watch contributions and update graph
         env:
           GH_TOKEN: ${{ secrets.STREAK_TOKEN }}
-        run: node .github/scripts/contributions.mjs ${{ github.repository_owner }} profile/contributions.svg
-
-      - name: Generate light-theme copies
-        run: node .github/scripts/light.mjs profile/card.svg profile/contributions.svg
-
-      - name: Commit and push changes
+          OWNER: ${{ github.repository_owner }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add profile/*.svg
-          if git diff --staged --quiet; then
-            echo "No stats changes to commit."
-          else
-            git commit -m "Update contribution graph"
-            git pull --rebase origin main
-            git push
-          fi
+          end=$((SECONDS + 345 * 60))
+          while :; do
+            if node .github/scripts/contributions.mjs "$OWNER" profile/contributions.svg &&
+               node .github/scripts/light.mjs profile/card.svg profile/contributions.svg; then
+              git add profile/*.svg
+              if ! git diff --staged --quiet; then
+                git commit -m "Update contribution graph"
+              fi
+            else
+              echo "::warning::Generation failed, retrying next round."
+            fi
+            # Also retries any commit a previous round failed to push.
+            if [ -n "$(git log origin/main..HEAD)" ]; then
+              { git pull --rebase origin main && git push; } || { git rebase --abort 2>/dev/null; echo "::warning::Push failed, retrying next round."; }
+            fi
+            [ "$SECONDS" -lt "$end" ] || break
+            sleep 300
+          done
